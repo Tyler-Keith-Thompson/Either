@@ -22,5 +22,3 @@ print(count.rightValue as Any)  // nil
 ### Modules
 
 - ``/EitherModule``
-- ``/Greetings``
-- ``/GreetingsUI``

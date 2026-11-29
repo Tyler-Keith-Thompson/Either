@@ -48,8 +48,6 @@ print(count.rightValue as Any)  // nil
 | Module | Holds |
 |---|---|
 | `EitherModule` | `Either`: a value that is one of two types, `left` or `right` |
-| `Greetings` | `Greeting`: a greeting composed from a name and modifiers |
-| `GreetingsUI` | `GreetingCard`: a SwiftUI view of a greeting, on macOS and iOS |
 
 ## Development
 

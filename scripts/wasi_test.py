@@ -4,7 +4,7 @@
 
     python3 scripts/wasi_test.py                     # every test target, debug
     python3 scripts/wasi_test.py -c release          # every test target, release
-    python3 scripts/wasi_test.py --targets GreetingsTests
+    python3 scripts/wasi_test.py --targets EitherModuleTests
     python3 scripts/wasi_test.py --executables       # WASI_EXECUTABLES alone, no test targets
     python3 scripts/wasi_test.py --executables Name -c release
 

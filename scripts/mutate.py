@@ -43,11 +43,11 @@ there, one at a time, as the simulator tests do in `just test`; the Mac half of 
 those tables runs through SwiftPM with the rest. The copy keeps an output base of its own between runs,
 and its Bazel server is shut down when the run ends.
 
-    just mutate Greetings                  # mutants whose inputs changed
-    just mutate Greetings casualsalutation # the named ones (if their inputs changed)
-    just mutate Greetings --all            # every mutant, ignoring stored results
-    just mutate Greetings --select         # coverage-based test selection
-    just mutate Greetings --jobs 2
+    just mutate EitherModule               # mutants whose inputs changed
+    just mutate EitherModule leftvaluenil  # the named ones (if their inputs changed)
+    just mutate EitherModule --all         # every mutant, ignoring stored results
+    just mutate EitherModule --select      # coverage-based test selection
+    just mutate EitherModule --jobs 2
 
 Stored results. Each mutant's outcome is kept in results/<Module>.json under the mutation
 directory (see BASE), under a key hashing everything it depends on: its definition and those of the mutants before it in the

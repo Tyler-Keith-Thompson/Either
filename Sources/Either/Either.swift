@@ -3,5 +3,3 @@
 // Umbrella: `import Either` imports every module.
 
 @_exported import EitherModule
-@_exported import Greetings
-@_exported import GreetingsUI

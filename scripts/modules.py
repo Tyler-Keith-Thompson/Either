@@ -8,7 +8,7 @@ and Bazel cannot drift. Run `just modules` after editing them. `//:package_swift
 Package.swift disagrees with the Bazel graph.
 
 Modules are named after the concept they hold, with a `Module` suffix only where the module
-would otherwise share a name with its main type (`GreetingModule` would hold `Greeting`). No
+would otherwise share a name with its main type (`EitherModule` holds `Either`). No
 catch-all modules ("Core", "Utilities").
 """
 
@@ -70,7 +70,7 @@ NON_WASI_PACKAGES = []
 # Test targets with nothing to run off Apple platforms (all their tests under `#if os(macOS)`), by
 # name. Bazel runs them on macOS alone: elsewhere they are incompatible, so `bazel test //...` skips
 # them, where a test binary that ran no tests would fail. SwiftPM still builds them, empty, on Linux.
-APPLE_ONLY_TESTS = ["GreetingsUITests"]
+APPLE_ONLY_TESTS = []
 
 # Test targets that also run in the iOS simulator, by name: tests of a module every platform builds
 # that holds code for UIKit alone (`#if canImport(UIKit)`). Each stays in Package.swift and keeps
@@ -110,7 +110,7 @@ HOSTED_SIMULATOR_TESTS = []
 # integration test that runs only when a variable is set, such as one naming a database the
 # developer starts. `--test_env` in .bazelrc would hand it to every test instead. SwiftPM passes the
 # whole environment already, so Package.swift is unchanged.
-# {"GreetingsTests": ["TEST_DATABASE_URL"]}
+# {"EitherModuleTests": ["TEST_DATABASE_URL"]}
 TEST_ENVIRONMENT = {}
 
 # Swift language features a target compiles with, by name from MODULES or TEST_TARGETS (a test
@@ -123,7 +123,7 @@ TEST_ENVIRONMENT = {}
 # compiles with the feature: a module that uses it in its implementation alone needs nothing in
 # its dependents. A release compiler refuses an experimental feature not marked as available in
 # production, so build with Xcode's toolchain, not only a development snapshot, after adding one.
-# {"Greetings": ["Extern"]}, {"GreetingsTests": ["ExistentialAny"]}
+# {"EitherModule": ["Extern"]}, {"EitherModuleTests": ["ExistentialAny"]}
 EXPERIMENTAL_FEATURES = {}
 UPCOMING_FEATURES = {}
 
@@ -137,9 +137,6 @@ MOCKING = "mockable/Mockable"
 MODULES = [
     # Core
     ("EitherModule", "Core", "Either: a value that is one of two types, left or right.", []),
-    # Example
-    ("Greetings", "Example", "Greeting: a greeting composed from a name and modifiers. Replace with the first real module.", []),
-    ("GreetingsUI", "Example", "GreetingCard: a SwiftUI view of a greeting, on macOS and iOS. Replace with the first real view module.", ["Greetings"]),
 ]
 
 # Modules only iOS builds: SwiftUI views and what they draw with. Bazel builds them for the
@@ -191,8 +188,8 @@ TESTING_MODULES = []
 # Apple's privacy manifest is ("copy", "PrivacyInfo.xcprivacy"), at the bundle's root where Apple
 # reads it: a module holding one must list it. Firmware modules have none: Embedded Swift has no
 # Foundation and no bundles.
-# {"Greetings": [("process", "Data/greetings.json"), ("copy", "PrivacyInfo.xcprivacy")],
-#  "GreetingsTests": [("copy", "Fixtures")], "GreetingsPerformanceTests": [("copy", "Fixtures")]}
+# {"EitherModule": [("process", "Data/names.json"), ("copy", "PrivacyInfo.xcprivacy")],
+#  "EitherModuleTests": [("copy", "Fixtures")], "EitherModulePerformanceTests": [("copy", "Fixtures")]}
 RESOURCES = {}
 
 # Swift sources a generator writes at build time: {module or test target: [(name, generator label,
@@ -203,7 +200,7 @@ RESOURCES = {}
 # the generator writes (tools/generated_sources.bzl). The generator gets the inputs' paths as
 # arguments; with no output names it writes the one source to standard output, with them it gets
 # the outputs' paths first, before a `--`.
-# {"Greetings": [("Phrases", "//tools/phrases", ["//Sources/Greetings:phrases.txt"], [])]}
+# {"EitherModule": [("Phrases", "//tools/phrases", ["//Sources/EitherModule:phrases.txt"], [])]}
 GENERATED_SOURCES = {}
 
 # Compiler plugins holding macros: (name, group, description, dependencies), whose dependencies
@@ -243,9 +240,7 @@ EXECUTABLES = [
 # holds tests. (name, dependencies)
 TEST_TARGETS = [
     ("EitherModuleTests", ["EitherModule", TEST_SUPPORT, "swift-property-based/PropertyBased"]),
-    ("GreetingsTests", ["Greetings", TEST_SUPPORT, "swift-property-based/PropertyBased", "swiftprng/Generators", "swiftprng/Sampling"]),
     (f"{PROJECT}Tests", [PROJECT]),
-    ("GreetingsUITests", ["GreetingsUI", "Greetings", "viewinspector/ViewInspector", "swift-snapshot-testing/SnapshotTesting", "xctest-dynamic-overlay/IssueReportingTestSupport"]),
 ]
 
 # Executables a test target runs as child processes, by test target name, each by name from
