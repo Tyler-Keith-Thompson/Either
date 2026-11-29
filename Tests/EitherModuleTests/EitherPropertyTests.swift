@@ -41,4 +41,16 @@ struct EitherPropertyTests {
             #expect(actual.rightValue == expectedRight)
         }
     }
+
+    @Test("either(ifLeft:ifRight:) applies the closure of the side that leftValue or rightValue holds", .tags(.randomized))
+    func foldMatchesAccessors() async {
+        await propertyCheck(count: 500, input: Gen.int(), Gen.bool()) { value, isLeft in
+            let either: Either<Int, Int> = isLeft ? .left(value) : .right(value)
+            let expected: String = either.leftValue.map { "left \($0)" } ?? either.rightValue.map { "right \($0)" } ?? ""
+
+            let actual = either.either(ifLeft: { "left \($0)" }, ifRight: { "right \($0)" })
+
+            #expect(actual == expected)
+        }
+    }
 }

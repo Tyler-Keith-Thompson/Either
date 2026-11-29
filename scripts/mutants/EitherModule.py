@@ -6,7 +6,8 @@
 # equivalent to the original.
 #
 # Known equivalent mutants (they survive by design): none. The initializers have no mutant: the
-# other case takes the other type, so swapping it doesn't compile.
+# other case takes the other type, so swapping it doesn't compile; nor
+# has either(ifLeft:ifRight:), whose closures each take only their own side's type.
 
 TESTS = ["EitherModuleTests"]
 
