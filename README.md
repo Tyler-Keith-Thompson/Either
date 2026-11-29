@@ -27,7 +27,7 @@ Then add a product to your target, either the umbrella or individual modules:
 .target(name: "MyApp", dependencies: [
     .product(name: "Either", package: "Either"),
     // or, for example:
-    // .product(name: "Greetings", package: "Either"),
+    // .product(name: "EitherModule", package: "Either"),
 ]),
 ```
 
@@ -38,14 +38,16 @@ Every example here is a test in `Tests/EitherTests`, so it cannot drift from the
 ```swift
 import Either
 
-let greeting = try Greeting(name: "Ada").formal().punctuated(with: "!")
-print(greeting.text)  // Good day, Ada!
+let count = Either<Int, String>(3)
+print(count.leftValue as Any)   // Optional(3)
+print(count.rightValue as Any)  // nil
 ```
 
 ## Modules
 
 | Module | Holds |
 |---|---|
+| `EitherModule` | `Either`: a value that is one of two types, `left` or `right` |
 | `Greetings` | `Greeting`: a greeting composed from a name and modifiers |
 | `GreetingsUI` | `GreetingCard`: a SwiftUI view of a greeting, on macOS and iOS |
 

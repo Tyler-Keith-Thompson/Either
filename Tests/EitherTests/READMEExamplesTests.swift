@@ -6,8 +6,11 @@ import Testing
 @Suite("README examples")
 struct READMEExamplesTests {
     @Test("Usage")
-    func usage() throws {
-        let greeting = try Greeting(name: "Ada").formal().punctuated(with: "!")
-        #expect(greeting.text == "Good day, Ada!")
+    func usage() {
+        let count = Either<Int, String>(3)
+        let expectedLeft: Int? = 3
+        let expectedRight: String? = nil
+        #expect(count.leftValue == expectedLeft)
+        #expect(count.rightValue == expectedRight)
     }
 }

@@ -26,6 +26,7 @@ let applePlatforms: [Platform] = [.macOS, .macCatalyst, .iOS, .tvOS, .watchOS, .
 // the type checker.
 let products: [Product] = [
     .library(name: "Either", targets: ["Either"]),
+    .library(name: "EitherModule", targets: ["EitherModule"]),
     .library(name: "Greetings", targets: ["Greetings"]),
     .library(name: "GreetingsUI", targets: ["GreetingsUI"]),
 ]
@@ -39,16 +40,19 @@ let dependencies: [Package.Dependency] = [
 ]
 
 let targets: [Target] = [
+    // Core
+    .target(name: "EitherModule", exclude: bazelFiles),
     // Example
     .target(name: "Greetings", exclude: bazelFiles),
     .target(name: "GreetingsUI", dependencies: ["Greetings"], exclude: bazelFiles),
 
     // Umbrella: `import Either` imports every module.
-    .target(name: "Either", dependencies: ["Greetings", "GreetingsUI"], exclude: bazelFiles),
+    .target(name: "Either", dependencies: ["EitherModule", "Greetings", "GreetingsUI"], exclude: bazelFiles),
 
     // Shared fixtures (data only) for every test target.
     .target(name: "EitherTestSupport", path: "Tests/EitherTestSupport", exclude: bazelFiles),
 
+    .testTarget(name: "EitherModuleTests", dependencies: ["EitherModule", "EitherTestSupport", .product(name: "PropertyBased", package: "swift-property-based")], exclude: testExcludes(bazelFiles, wasi: [])),
     .testTarget(name: "GreetingsTests", dependencies: ["Greetings", "EitherTestSupport", .product(name: "PropertyBased", package: "swift-property-based"), .product(name: "Generators", package: "swiftprng"), .product(name: "Sampling", package: "swiftprng")], exclude: testExcludes(bazelFiles, wasi: [])),
     .testTarget(name: "EitherTests", dependencies: ["Either"], exclude: testExcludes(bazelFiles, wasi: [])),
     .testTarget(name: "GreetingsUITests", dependencies: ["GreetingsUI", "Greetings", .product(name: "ViewInspector", package: "viewinspector", condition: .when(platforms: applePlatforms)), .product(name: "SnapshotTesting", package: "swift-snapshot-testing", condition: .when(platforms: applePlatforms)), .product(name: "IssueReportingTestSupport", package: "xctest-dynamic-overlay", condition: .when(platforms: applePlatforms))], exclude: testExcludes(["BUILD.bazel", "__Snapshots__"], wasi: [])),

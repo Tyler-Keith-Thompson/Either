@@ -135,6 +135,8 @@ MOCKING = "mockable/Mockable"
 
 # (name, group, description, dependencies)
 MODULES = [
+    # Core
+    ("EitherModule", "Core", "Either: a value that is one of two types, left or right.", []),
     # Example
     ("Greetings", "Example", "Greeting: a greeting composed from a name and modifiers. Replace with the first real module.", []),
     ("GreetingsUI", "Example", "GreetingCard: a SwiftUI view of a greeting, on macOS and iOS. Replace with the first real view module.", ["Greetings"]),
@@ -240,6 +242,7 @@ EXECUTABLES = [
 # Test targets. SwiftPM rejects a target with no sources, so list a target only once its directory
 # holds tests. (name, dependencies)
 TEST_TARGETS = [
+    ("EitherModuleTests", ["EitherModule", TEST_SUPPORT, "swift-property-based/PropertyBased"]),
     ("GreetingsTests", ["Greetings", TEST_SUPPORT, "swift-property-based/PropertyBased", "swiftprng/Generators", "swiftprng/Sampling"]),
     (f"{PROJECT}Tests", [PROJECT]),
     ("GreetingsUITests", ["GreetingsUI", "Greetings", "viewinspector/ViewInspector", "swift-snapshot-testing/SnapshotTesting", "xctest-dynamic-overlay/IssueReportingTestSupport"]),

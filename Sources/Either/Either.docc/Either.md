@@ -12,13 +12,15 @@ imported on its own.
 ```swift
 import Either
 
-let greeting = try Greeting(name: "Ada").formal().punctuated(with: "!")
-print(greeting.text)  // Good day, Ada!
+let count = Either<Int, String>(3)
+print(count.leftValue as Any)   // Optional(3)
+print(count.rightValue as Any)  // nil
 ```
 
 ## Topics
 
 ### Modules
 
+- ``/EitherModule``
 - ``/Greetings``
 - ``/GreetingsUI``
