@@ -1,12 +1,12 @@
 # Either
 
 Either gives Swift one generic enum, `Either<Left, Right>`, whose value is one of two types:
-`left(Left)` or `right(Right)`. Use it wherever code handles two kinds of value in one place (two
-response shapes, two kinds of error, a view that shows one of two things). It reads and
-transforms either side (`leftValue`, `rightValue`, `either(ifLeft:ifRight:)`, `bimap`, `mapLeft`,
-`mapRight`, `flatMapLeft`, `flatMapRight`), and is Equatable, Hashable, Comparable, Codable, an
-Error, Identifiable, Sendable, a SwiftUI `View` or a Combine `Publisher` whenever both of its
-sides are.
+`left(Left)` or `right(Right)`. Use it where code handles two kinds of value in one place: two
+response shapes, two kinds of error, a view that shows one of two things. It reads and transforms
+either side (`leftValue`, `rightValue`, `either(ifLeft:ifRight:)`, `bimap`, `mapLeft`, `mapRight`,
+`flatMapLeft`, `flatMapRight`). When both sides are Equatable, Hashable, an Error, Identifiable,
+Sendable or CustomStringConvertible, so is the Either, and on Apple platforms it is a SwiftUI
+`View` or a Combine `Publisher` when both sides are.
 
 [Documentation](https://tyler-keith-thompson.github.io/Either/documentation/)
 
@@ -38,9 +38,10 @@ Every example here is a test in `Tests/EitherTests`, so it cannot drift from the
 ```swift
 import Either
 
-let count = Either<Int, String>(3)
-print(count.leftValue as Any)   // Optional(3)
-print(count.rightValue as Any)  // nil
+let input = Either<Int, String>("forty-two")
+let length = input.mapRight { $0.count }  // .right(9)
+let summary = length.either(ifLeft: { "the number \($0)" }, ifRight: { "\($0) letters" })
+print(summary)  // 9 letters
 ```
 
 ## Modules
