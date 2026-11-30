@@ -180,4 +180,32 @@ struct EitherPropertyTests {
             #expect(chained.rightValue == nested.rightValue)
         }
     }
+
+    @Test("== agrees with comparing the side and then the value", .tags(.randomized, .conformance))
+    func equalityMatchesReference() async {
+        let value = Gen.int(in: -3 ... 3)
+        await propertyCheck(count: 500, input: value, Gen.bool(), value, Gen.bool()) { first, firstIsLeft, second, secondIsLeft in
+            let lhs: Either<Int, Int> = firstIsLeft ? .left(first) : .right(first)
+            let rhs: Either<Int, Int> = secondIsLeft ? .left(second) : .right(second)
+            let expected: Bool = firstIsLeft == secondIsLeft && first == second
+
+            let actual = lhs == rhs
+
+            #expect(actual == expected)
+            #expect((rhs == lhs) == expected)
+            #expect(lhs == lhs)
+        }
+    }
+
+    @Test("Equal values have equal hashes", .tags(.randomized, .conformance))
+    func equalValuesHashEqually() async {
+        let text = Gen.letter.array(of: 0 ... 3).map { String($0) }
+        await propertyCheck(count: 500, input: Gen.int(in: -3 ... 3), text, Gen.bool()) { number, word, isLeft in
+            let first: Either<Int, String> = isLeft ? .left(number) : .right(word)
+            let second: Either<Int, String> = isLeft ? .left(number) : .right(word)
+
+            #expect(first == second)
+            #expect(first.hashValue == second.hashValue)
+        }
+    }
 }

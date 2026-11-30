@@ -41,3 +41,9 @@ public enum Either<Left, Right> {
 }
 
 extension Either: Sendable where Left: Sendable, Right: Sendable {}
+
+// Synthesized: a left and a right are never equal, even holding equal values of one type, and
+// the hash combines the case with its value. Synthesis needs the extension in this file.
+extension Either: Equatable where Left: Equatable, Right: Equatable {}
+
+extension Either: Hashable where Left: Hashable, Right: Hashable {}
