@@ -9,15 +9,20 @@
 # other case takes the other type, so swapping it doesn't compile. Nor do either(ifLeft:ifRight:),
 # bimap, mapLeft, mapRight, flatMapLeft or flatMapRight: each is generic in the types it returns,
 # so a body that compiles can only build the side it was given from that side's closure. Equatable and Hashable are synthesized, so
-# they have no source to mutate.
+# they have no source to mutate, and Identifiable's id reads the one id each side has.
 
 TESTS = ["EitherModuleTests"]
 
 E = "Either.swift"
+D = "Either+CustomStringConvertible.swift"
 
 MUTANTS = [
     Mutant("leftvaluenil", E, "return value", "return nil", mode="stmt", nth=0),
     # The mutant before this one keeps leftValue's `return value` in its else branch, so
     # rightValue's is still the second.
     Mutant("rightvaluenil", E, "return value", "return nil", mode="stmt", nth=1),
+    Mutant("leftdescriptionempty", D, "value.description", '""', nth=0),
+    # The mutant before this one keeps the left's `value.description` in its else branch, so the
+    # right's is still the second.
+    Mutant("rightdescriptionempty", D, "value.description", '""', nth=1),
 ]
