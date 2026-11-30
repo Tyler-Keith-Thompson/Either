@@ -72,10 +72,11 @@ earlier codebase: written fresh, never copied. It optimizes for a small, unsurpr
   encodes the value present as itself, and decodes as `Left` first, then as `Right`, so data that
   decodes as both sides comes back a `left`. Rejected: a keyed format (`{"left": …}`), which the
   answer's precedence rule makes unnecessary.
+- D6. Mixed-side operators (owner, EITH-15: "Left wins"): Either keeps the operators that compare
+  it with a bare side value (`either == someLeft`, `either < someRight`). When `Left == Right`
+  the bare value is taken as a left. Rejected: dropping them over the ambiguity.
 
 ## Open questions
-- Q3. The mixed-side operators (`either == someLeft`, `either < someRight`): keep them? They become
-  ambiguous when `Left == Right`.
 - Q4. Is source compatibility with the earlier module a goal (same names, same overloads, so it
   can be dropped in), or may the API diverge where Swift conventions suggest?
 - Q5. API beyond the earlier module (`swapped`, `isLeft`/`isRight`, conversion to and from
