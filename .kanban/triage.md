@@ -64,11 +64,12 @@ earlier codebase: written fresh, never copied. It optimizes for a small, unsurpr
   everything in one module under `#if canImport`, which breaks AGENTS.md's view-module rules.
 - D2. The template's `Greetings` / `GreetingsUI` examples are removed once the real modules land.
 - D3. No `--performance`: Either is not benchmarked hot-loop code, so nothing traps.
+- D4. Comparable (owner, EITH-13): Either is Comparable when both sides are, every `left` sorting
+  before every `right` and values on one side comparing as their side does, so the order is a
+  strict total order. Rejected: comparing only within a side, as the earlier module did, and
+  leaving Either not Comparable.
 
 ## Open questions
-- Q1. Comparable: the earlier module compares only values on the same side, so `left` vs `right`
-  has no order, which isn't a strict total order. Should every `left` sort before every `right`,
-  or should Either not be Comparable?
 - Q2. Codable wire format: untagged (decode as `Left`, else `Right`; ambiguous when both decode)
   or keyed (`{"left": …}` / `{"right": …}`)? Does it need to read data the earlier module wrote?
 - Q3. The mixed-side operators (`either == someLeft`, `either < someRight`): keep them? They become
