@@ -17,7 +17,7 @@ let summary = length.either(ifLeft: { "the number \($0)" }, ifRight: { "\($0) le
 ```
 
 Neither side means success or failure. When both sides conform to a standard protocol (Equatable,
-Hashable, Error, Identifiable, Sendable, CustomStringConvertible), the Either conforms too.
+Hashable, Comparable, Error, Identifiable, Sendable, CustomStringConvertible), the Either conforms too.
 
 ## Topics
 

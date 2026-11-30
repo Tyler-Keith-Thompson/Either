@@ -12,9 +12,10 @@
 #   function is generic in both sides, so the only value of type `Left` in reach is the left one,
 #   and the only closure that takes it is the left one. The tests pin each side anyway (the
 #   `Either<Int, Int>` cases), so a rewrite that made the swap possible would be caught.
-# - An Equatable that ignores the side, or a Hash that drops it. Both conformances are
-#   synthesized, so there is no source to mutate; "A left and a right holding equal values are
-#   not equal" and "... are two members of a set" pin what a hand-written one would have to keep.
+# - An Equatable that ignores the side, a Hash that drops it, or a Comparable that puts rights
+#   first. All three conformances are synthesized, so there is no source to mutate; "A left and a
+#   right holding equal values are not equal", "... are two members of a set" and "Every left
+#   sorts before every right" pin what a hand-written one would have to keep.
 # - A wrong id. Identifiable's id reads the one id each side has.
 #
 # What can go wrong in a generic body is an effect: a closure called more often than once. Each

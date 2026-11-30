@@ -47,3 +47,8 @@ extension Either: Sendable where Left: Sendable, Right: Sendable {}
 extension Either: Equatable where Left: Equatable, Right: Equatable {}
 
 extension Either: Hashable where Left: Hashable, Right: Hashable {}
+
+// Synthesized: cases compare in declaration order, so every left sorts before every right, and
+// two values on one side compare as that side does. That is a strict total order when both sides
+// have one.
+extension Either: Comparable where Left: Comparable, Right: Comparable {}

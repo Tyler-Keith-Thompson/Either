@@ -208,4 +208,34 @@ struct EitherPropertyTests {
             #expect(first.hashValue == second.hashValue)
         }
     }
+
+    @Test("< agrees with comparing the side, left first, and then the value", .tags(.randomized, .conformance))
+    func orderMatchesReference() async {
+        let value = Gen.int(in: -3 ... 3)
+        await propertyCheck(count: 500, input: value, Gen.bool(), value, Gen.bool()) { first, firstIsLeft, second, secondIsLeft in
+            let lhs: Either<Int, Int> = firstIsLeft ? .left(first) : .right(first)
+            let rhs: Either<Int, Int> = secondIsLeft ? .left(second) : .right(second)
+            let expected: Bool = firstIsLeft == secondIsLeft ? first < second : firstIsLeft
+
+            let actual = lhs < rhs
+
+            #expect(actual == expected)
+        }
+    }
+
+    @Test("< is irreflexive, asymmetric and transitive", .tags(.randomized, .conformance))
+    func strictTotalOrder() async {
+        let value = Gen.int(in: -2 ... 2)
+        let side = Gen.bool()
+        await propertyCheck(count: 500, input: value, side, value, side, value, side) { one, oneIsLeft, two, twoIsLeft, three, threeIsLeft in
+            let lower: Either<Int, Int> = oneIsLeft ? .left(one) : .right(one)
+            let middle: Either<Int, Int> = twoIsLeft ? .left(two) : .right(two)
+            let upper: Either<Int, Int> = threeIsLeft ? .left(three) : .right(three)
+
+            #expect(!(lower < lower))
+            #expect(!(lower < middle && middle < lower))
+            #expect(!(lower < middle && middle < upper) || lower < upper)
+            #expect(lower < middle || middle < lower || lower == middle)
+        }
+    }
 }
