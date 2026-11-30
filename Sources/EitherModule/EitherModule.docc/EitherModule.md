@@ -25,3 +25,7 @@ CustomStringConvertible), the Either conforms too.
 ### The type
 
 - ``Either``
+
+### Working with many values
+
+- ``PartitionedEithers``

@@ -251,4 +251,49 @@ struct EitherPropertyTests {
             #expect(actual == expected)
         }
     }
+
+    @Test("swapped twice is the identity, and swapped once trades the sides", .tags(.randomized))
+    func swappedLaws() async {
+        let text = Gen.letter.array(of: 0 ... 12).map { String($0) }
+        await propertyCheck(count: 500, input: Gen.int(), text, Gen.bool()) { number, word, isLeft in
+            let either: Either<Int, String> = isLeft ? .left(number) : .right(word)
+
+            let once = either.swapped
+            let twice = once.swapped
+
+            #expect(twice == either)
+            #expect(once.leftValue == either.rightValue)
+            #expect(once.rightValue == either.leftValue)
+            #expect(either.isLeft == (either.leftValue != nil))
+            #expect(either.isRight == (either.rightValue != nil))
+        }
+    }
+
+    @Test("Converting to Result and back is the identity, both ways round", .tags(.randomized))
+    func resultRoundTrip() async {
+        struct Failure: Error, Equatable {
+            let code: Int
+        }
+        await propertyCheck(count: 500, input: Gen.int(), Gen.int(), Gen.bool()) { value, code, isFailure in
+            let either: Either<Failure, Int> = isFailure ? .left(Failure(code: code)) : .right(value)
+            let result: Result<Int, Failure> = isFailure ? .failure(Failure(code: code)) : .success(value)
+
+            #expect(Either(result: Result(either)) == either)
+            #expect(Result(Either(result: result)) == result)
+        }
+    }
+
+    @Test("A partition holds exactly the lefts and the rights a filter finds, in order", .tags(.randomized))
+    func partitionMatchesReference() async {
+        let element = Gen.int(in: -50 ... 50).map { $0 < 0 ? Either<Int, Int>.left($0) : .right($0) }
+        await propertyCheck(count: 300, input: element.array(of: 0 ... 20)) { eithers in
+            let expectedLefts: [Int] = eithers.compactMap(\.leftValue)
+            let expectedRights: [Int] = eithers.compactMap(\.rightValue)
+
+            let actual = PartitionedEithers(eithers)
+
+            #expect(actual.lefts == expectedLefts)
+            #expect(actual.rights == expectedRights)
+        }
+    }
 }

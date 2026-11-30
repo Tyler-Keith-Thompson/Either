@@ -30,6 +30,8 @@ M = "Either+Map.swift"
 FM = "Either+FlatMap.swift"
 C = "Either+Codable.swift"
 S = "Either+SideOperators.swift"
+SD = "Either+Sides.swift"
+P = "PartitionedEithers.swift"
 
 
 def twice(call, result):
@@ -68,4 +70,9 @@ MUTANTS = [
     Mutant("leftgtinclusive", S, "lhs > Self.left(rhs)", "lhs >= Self.left(rhs)"),
     Mutant("rightltinclusive", S, "lhs < Either<Left, Right>.right(rhs)", "lhs <= Either<Left, Right>.right(rhs)"),
     Mutant("rightgtinclusive", S, "lhs > Either<Left, Right>.right(rhs)", "lhs >= Either<Left, Right>.right(rhs)"),
+    Mutant("isleftfalse", SD, "return true", "return false", mode="stmt", nth=0),
+    # As above: isLeft's `return true` stays in the else branch, so isRight's is the second.
+    Mutant("isrightfalse", SD, "return true", "return false", mode="stmt", nth=1),
+    Mutant("partitiondropslefts", P, "lefts.append(value)", "", mode="stmt"),
+    Mutant("partitiondropsrights", P, "rights.append(value)", "", mode="stmt"),
 ]

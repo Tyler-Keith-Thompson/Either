@@ -8,11 +8,14 @@
 - ``right(_:)``
 - ``init(_:)-(Left)``
 - ``init(_:)-(Right)``
+- ``init(result:)``
 
 ### Reading a side
 
 - ``leftValue``
 - ``rightValue``
+- ``isLeft``
+- ``isRight``
 
 ### Folding into one value
 
@@ -25,3 +28,4 @@
 - ``bimap(ifLeft:ifRight:)``
 - ``flatMapLeft(_:)``
 - ``flatMapRight(_:)``
+- ``swapped``
