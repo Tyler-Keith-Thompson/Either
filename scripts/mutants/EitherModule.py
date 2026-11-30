@@ -7,6 +7,10 @@
 #
 # Known equivalent mutants (they survive by design): none.
 #
+# EitherModule.pins.json beside this file names the tests that caught each mutant; `just mutate`
+# writes it, and it is committed. LIMIT, when set, is how many seconds a bundle may run under a
+# mutant before it counts as caught (120 by default).
+#
 # Bugs that can't be planted, because no mutant of them compiles:
 # - Swapped sides (a left built as a right, a map calling the other side's closure). Every
 #   function is generic in both sides, so the only value of type `Left` in reach is the left one,

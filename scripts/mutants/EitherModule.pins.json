@@ -1,0 +1,200 @@
+{
+  "leftvaluenil": {
+    "//Tests/EitherModuleTests:EitherModuleTests": [
+      "EitherConformanceTests/throwsLeft()",
+      "EitherFlatMapTests/flatMapLeftKeepsSide()",
+      "EitherFlatMapTests/flatMapRightSkipsLeft()",
+      "EitherFlatMapTests/flatMapRightSwitchesSide()",
+      "EitherMapTests/bimapLeft()",
+      "EitherMapTests/bimapSameType()",
+      "EitherMapTests/mapLeftOnLeft()",
+      "EitherMapTests/mapRightOnLeft()",
+      "EitherPropertyTests/exactlyOneSide()",
+      "EitherPropertyTests/foldMatchesAccessors()",
+      "EitherPropertyTests/leftRoundTrip()",
+      "EitherPropertyTests/partitionMatchesReference()",
+      "EitherPropertyTests/swappedLaws()",
+      "EitherSideOperatorTests/bareValueIsLeftWhenTypesMatch()",
+      "EitherSideOperatorTests/leftEqualsBareLeft()",
+      "EitherTests/crossesTaskBoundary()",
+      "EitherTests/leftCase()",
+      "EitherTests/leftInitializer()",
+      "EitherTests/optionalPayload()",
+      "EitherTests/sameTypeOnBothSides()"
+    ]
+  },
+  "rightvaluenil": {
+    "//Tests/EitherModuleTests:EitherModuleTests": [
+      "EitherConformanceTests/throwsRight()",
+      "EitherConformanceTests/throwsUntyped()",
+      "EitherFlatMapTests/flatMapLeftSkipsRight()",
+      "EitherFlatMapTests/flatMapLeftSwitchesSide()",
+      "EitherFlatMapTests/flatMapRightKeepsSide()",
+      "EitherMapTests/absentSideDoesNotThrow()",
+      "EitherMapTests/bimapRight()",
+      "EitherMapTests/bimapSameType()",
+      "EitherMapTests/mapLeftOnRight()",
+      "EitherMapTests/mapRightOnRight()",
+      "EitherPropertyTests/exactlyOneSide()",
+      "EitherPropertyTests/foldMatchesAccessors()",
+      "EitherPropertyTests/partitionMatchesReference()",
+      "EitherPropertyTests/rightRoundTrip()",
+      "EitherPropertyTests/swappedLaws()",
+      "EitherSideOperatorTests/rightEqualsBareRight()",
+      "EitherTests/emptyValue()",
+      "EitherTests/rightCase()",
+      "EitherTests/rightInitializer()",
+      "EitherTests/sameTypeOnBothSides()"
+    ]
+  },
+  "leftdescriptionempty": {
+    "//Tests/EitherModuleTests:EitherModuleTests": [
+      "EitherConformanceTests/describesAnyValue()",
+      "EitherConformanceTests/describesLeft()"
+    ]
+  },
+  "rightdescriptionempty": {
+    "//Tests/EitherModuleTests:EitherModuleTests": [
+      "EitherConformanceTests/describesAnyValue()",
+      "EitherConformanceTests/describesRight()"
+    ]
+  },
+  "eitherleftcalledtwice": {
+    "//Tests/EitherModuleTests:EitherModuleTests": [
+      "EitherFoldTests/leftSkipsIfRight()"
+    ]
+  },
+  "eitherrightcalledtwice": {
+    "//Tests/EitherModuleTests:EitherModuleTests": [
+      "EitherFoldTests/rightSkipsIfLeft()"
+    ]
+  },
+  "bimapleftcalledtwice": {
+    "//Tests/EitherModuleTests:EitherModuleTests": [
+      "EitherMapTests/bimapCallsOneClosure()"
+    ]
+  },
+  "bimaprightcalledtwice": {
+    "//Tests/EitherModuleTests:EitherModuleTests": [
+      "EitherMapTests/bimapCallsRightOnce()"
+    ]
+  },
+  "mapleftcalledtwice": {
+    "//Tests/EitherModuleTests:EitherModuleTests": [
+      "EitherMapTests/mapLeftCallsOnce()"
+    ]
+  },
+  "maprightcalledtwice": {
+    "//Tests/EitherModuleTests:EitherModuleTests": [
+      "EitherMapTests/mapRightCallsOnce()"
+    ]
+  },
+  "flatmapleftcalledtwice": {
+    "//Tests/EitherModuleTests:EitherModuleTests": [
+      "EitherFlatMapTests/flatMapLeftCallsOnce()"
+    ]
+  },
+  "flatmaprightcalledtwice": {
+    "//Tests/EitherModuleTests:EitherModuleTests": [
+      "EitherFlatMapTests/flatMapRightCallsOnce()"
+    ]
+  },
+  "leftneverdecodes": {
+    "//Tests/EitherModuleTests:EitherModuleTests": [
+      "EitherCodableTests/leftWins()",
+      "EitherCodableTests/roundTrip()"
+    ]
+  },
+  "rightneverdecodes": {
+    "//Tests/EitherModuleTests:EitherModuleTests": [
+      "EitherCodableTests/fallsBackToRight()",
+      "EitherCodableTests/keyedRoundTrip()",
+      "EitherCodableTests/nestedInContainer()",
+      "EitherCodableTests/roundTrip()"
+    ]
+  },
+  "lefteqnegated": {
+    "//Tests/EitherModuleTests:EitherModuleTests": [
+      "EitherSideOperatorTests/bareValueIsLeftWhenTypesMatch()",
+      "EitherSideOperatorTests/leftEqualsBareLeft()",
+      "EitherSideOperatorTests/sidesDiffer()"
+    ]
+  },
+  "lefteqrevnegated": {
+    "//Tests/EitherModuleTests:EitherModuleTests": [
+      "EitherSideOperatorTests/bareValueIsLeftWhenTypesMatch()",
+      "EitherSideOperatorTests/leftEqualsBareLeft()"
+    ]
+  },
+  "lefteqignoresside": {
+    "//Tests/EitherModuleTests:EitherModuleTests": [
+      "EitherSideOperatorTests/bareValueIsLeftWhenTypesMatch()",
+      "EitherSideOperatorTests/sidesDiffer()"
+    ]
+  },
+  "righteqnegated": {
+    "//Tests/EitherModuleTests:EitherModuleTests": [
+      "EitherSideOperatorTests/rightEqualsBareRight()",
+      "EitherSideOperatorTests/sidesDiffer()"
+    ]
+  },
+  "righteqrevnegated": {
+    "//Tests/EitherModuleTests:EitherModuleTests": [
+      "EitherSideOperatorTests/rightEqualsBareRight()"
+    ]
+  },
+  "rightneignoresside": {
+    "//Tests/EitherModuleTests:EitherModuleTests": [
+      "EitherSideOperatorTests/sidesDiffer()"
+    ]
+  },
+  "leftltinclusive": {
+    "//Tests/EitherModuleTests:EitherModuleTests": [
+      "EitherSideOperatorTests/orderingWithEqualValue()"
+    ]
+  },
+  "leftgtinclusive": {
+    "//Tests/EitherModuleTests:EitherModuleTests": [
+      "EitherSideOperatorTests/orderingWithEqualValue()"
+    ]
+  },
+  "rightltinclusive": {
+    "//Tests/EitherModuleTests:EitherModuleTests": [
+      "EitherSideOperatorTests/orderingWithEqualValue()"
+    ]
+  },
+  "rightgtinclusive": {
+    "//Tests/EitherModuleTests:EitherModuleTests": [
+      "EitherSideOperatorTests/orderingWithEqualValue()"
+    ]
+  },
+  "isleftfalse": {
+    "//Tests/EitherModuleTests:EitherModuleTests": [
+      "EitherConvenienceTests/sidePredicates()",
+      "EitherConvenienceTests/sidePredicatesSameType()",
+      "EitherPropertyTests/swappedLaws()"
+    ]
+  },
+  "isrightfalse": {
+    "//Tests/EitherModuleTests:EitherModuleTests": [
+      "EitherConvenienceTests/sidePredicates()",
+      "EitherConvenienceTests/sidePredicatesSameType()",
+      "EitherPropertyTests/swappedLaws()"
+    ]
+  },
+  "partitiondropslefts": {
+    "//Tests/EitherModuleTests:EitherModuleTests": [
+      "EitherConvenienceTests/partitionKeepsOrder()",
+      "EitherConvenienceTests/partitionLazySequence()",
+      "EitherConvenienceTests/partitionOneSide()",
+      "EitherPropertyTests/partitionMatchesReference()"
+    ]
+  },
+  "partitiondropsrights": {
+    "//Tests/EitherModuleTests:EitherModuleTests": [
+      "EitherConvenienceTests/partitionKeepsOrder()",
+      "EitherConvenienceTests/partitionLazySequence()",
+      "EitherPropertyTests/partitionMatchesReference()"
+    ]
+  }
+}
