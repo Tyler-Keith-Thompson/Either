@@ -96,4 +96,88 @@ struct EitherPropertyTests {
             #expect(rightTwice.rightValue == rightOnce.rightValue)
         }
     }
+
+    @Test("flatMapRight: a right of a value, flat-mapped, is the transform of the value", .tags(.randomized))
+    func flatMapRightLeftIdentity() async {
+        await propertyCheck(count: 500, input: Gen.int(in: -1_000 ... 1_000)) { value in
+            func transform(_ value: Int) -> Either<String, Int> { value < 0 ? .left("#\(value)") : .right(value * 2) }
+            let expected = transform(value)
+
+            let actual = Either<String, Int>.right(value).flatMapRight(transform)
+
+            #expect(actual.leftValue == expected.leftValue)
+            #expect(actual.rightValue == expected.rightValue)
+        }
+    }
+
+    @Test("flatMapRight: flat-mapping into a right changes nothing", .tags(.randomized))
+    func flatMapRightRightIdentity() async {
+        let text = Gen.letter.array(of: 0 ... 12).map { String($0) }
+        await propertyCheck(count: 500, input: Gen.int(), text, Gen.bool()) { number, word, isLeft in
+            let either: Either<String, Int> = isLeft ? .left(word) : .right(number)
+
+            let actual = either.flatMapRight { Either<String, Int>.right($0) }
+
+            #expect(actual.leftValue == either.leftValue)
+            #expect(actual.rightValue == either.rightValue)
+        }
+    }
+
+    @Test("flatMapRight: nesting the second transform inside the first changes nothing", .tags(.randomized))
+    func flatMapRightAssociativity() async {
+        let text = Gen.letter.array(of: 0 ... 12).map { String($0) }
+        await propertyCheck(count: 500, input: Gen.int(in: -1_000 ... 1_000), text, Gen.bool()) { number, word, isLeft in
+            let either: Either<String, Int> = isLeft ? .left(word) : .right(number)
+            func halve(_ value: Int) -> Either<String, Int> { value % 2 == 0 ? .right(value / 2) : .left("odd \(value)") }
+            func describe(_ value: Int) -> Either<String, String> { value < 0 ? .left("negative") : .right("#\(value)") }
+
+            let chained = either.flatMapRight(halve).flatMapRight(describe)
+            let nested = either.flatMapRight { halve($0).flatMapRight(describe) }
+
+            #expect(chained.leftValue == nested.leftValue)
+            #expect(chained.rightValue == nested.rightValue)
+        }
+    }
+
+    @Test("flatMapLeft: a left of a value, flat-mapped, is the transform of the value", .tags(.randomized))
+    func flatMapLeftLeftIdentity() async {
+        await propertyCheck(count: 500, input: Gen.int(in: -1_000 ... 1_000)) { value in
+            func transform(_ value: Int) -> Either<Int, String> { value < 0 ? .right("#\(value)") : .left(value * 2) }
+            let expected = transform(value)
+
+            let actual = Either<Int, String>.left(value).flatMapLeft(transform)
+
+            #expect(actual.leftValue == expected.leftValue)
+            #expect(actual.rightValue == expected.rightValue)
+        }
+    }
+
+    @Test("flatMapLeft: flat-mapping into a left changes nothing", .tags(.randomized))
+    func flatMapLeftRightIdentity() async {
+        let text = Gen.letter.array(of: 0 ... 12).map { String($0) }
+        await propertyCheck(count: 500, input: Gen.int(), text, Gen.bool()) { number, word, isLeft in
+            let either: Either<Int, String> = isLeft ? .left(number) : .right(word)
+
+            let actual = either.flatMapLeft { Either<Int, String>.left($0) }
+
+            #expect(actual.leftValue == either.leftValue)
+            #expect(actual.rightValue == either.rightValue)
+        }
+    }
+
+    @Test("flatMapLeft: nesting the second transform inside the first changes nothing", .tags(.randomized))
+    func flatMapLeftAssociativity() async {
+        let text = Gen.letter.array(of: 0 ... 12).map { String($0) }
+        await propertyCheck(count: 500, input: Gen.int(in: -1_000 ... 1_000), text, Gen.bool()) { number, word, isLeft in
+            let either: Either<Int, String> = isLeft ? .left(number) : .right(word)
+            func halve(_ value: Int) -> Either<Int, String> { value % 2 == 0 ? .left(value / 2) : .right("odd \(value)") }
+            func describe(_ value: Int) -> Either<String, String> { value < 0 ? .right("negative") : .left("#\(value)") }
+
+            let chained = either.flatMapLeft(halve).flatMapLeft(describe)
+            let nested = either.flatMapLeft { halve($0).flatMapLeft(describe) }
+
+            #expect(chained.leftValue == nested.leftValue)
+            #expect(chained.rightValue == nested.rightValue)
+        }
+    }
 }

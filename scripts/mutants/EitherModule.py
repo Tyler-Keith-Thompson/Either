@@ -6,9 +6,9 @@
 # equivalent to the original.
 #
 # Known equivalent mutants (they survive by design): none. The initializers have no mutant: the
-# other case takes the other type, so swapping it doesn't compile; nor
-# have either(ifLeft:ifRight:), bimap, mapLeft or mapRight: each is generic in the types it
-# returns, so a body that compiles can only build the side it was given from that side's closure.
+# other case takes the other type, so swapping it doesn't compile. Nor do either(ifLeft:ifRight:),
+# bimap, mapLeft, mapRight, flatMapLeft or flatMapRight: each is generic in the types it returns,
+# so a body that compiles can only build the side it was given from that side's closure.
 
 TESTS = ["EitherModuleTests"]
 
