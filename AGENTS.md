@@ -19,14 +19,16 @@ every project built; delete a rule only when it cannot apply here, and say so in
 
 ```
 Sources/<Module>/                One directory per module, each with a generated BUILD.bazel
-Sources/Either/             Umbrella module (@_exported imports) and the landing DocC catalog
+Sources/Either/                  Umbrella module (@_exported imports) and the landing DocC catalog
 Plugins/<Plugin>/                SwiftPM command plugins (PLUGINS in scripts/modules.py); Bazel builds none
 Tests/<Module>Tests/             One test target per module; Performance/ holds speed-reliant tests
-Sources/GreetingsUI/             GreetingCard, a SwiftUI view of a Greeting for macOS and iOS
-Tests/GreetingsUITests/          Its ViewInspector and snapshot tests, run on the Mac; __Snapshots__ the references
+Sources/EitherModule/            Either itself and every conformance that needs only the standard library
+Sources/EitherUI/                Either as a SwiftUI View when both sides are views
+Tests/EitherUITests/             Its ViewInspector and snapshot tests, run on the Mac; __Snapshots__ the references
+Sources/EitherCombine/           Either as a Combine Publisher when both sides are publishers
 tools/lint.bzl                   `just lint`: SwiftLint (.swiftlint.yml) and a11y-check over first-party targets
-Tests/EitherTests/          The README examples, verbatim
-Tests/EitherTestSupport/    Shared test fixtures (data only)
+Tests/EitherTests/               The README examples, verbatim
+Tests/EitherTestSupport/         Shared test fixtures (data only)
 scripts/modules.py               The module graph
 scripts/mutants/<Module>.py      Planted bugs for `just mutate <Module>` (scripts/mutate.py)
 tools/                           Bazel rule wrappers (warnings as errors, Swift 6 mode), DocC rules;
@@ -108,8 +110,8 @@ CI runs the same script in `.github/workflows/WASI.yml`.
 
 ## Views
 
-Some modules hold SwiftUI views. The template's example is `GreetingsUI` (`GreetingCard`, a view
-of a `Greeting`), to be replaced by the project's first real view module. View modules are ordinary
+Some modules hold SwiftUI views. Here that is `EitherUI`, which makes `Either` a `View` when both
+sides are views (`Either<Text, Image>`) and draws the side present. View modules are ordinary
 library modules: in `MODULES` and Package.swift, and in the umbrella module when the package has
 one, built for macOS by Bazel and for every platform by SwiftPM.
 
@@ -121,7 +123,7 @@ one, built for macOS by Bazel and for every platform by SwiftPM.
   macOS rather than fail a run of no tests.
   The DocC workflow runs on macOS, so the published site documents the views; the rest of CI
   stays on Linux.
-- **A view is a function of its input.** It takes values (`GreetingCard(greeting:)`), keeps what
+- **A view is a function of its input.** It takes values (`Either<Text, Image>.left(Text("Done"))`), keeps what
   it changes itself in `@State`, and holds no services: a view that needs one takes a closure or a
   value from the caller. When a screen can show several things, its state is one enum with a case
   per thing (Seams and composition). A module that grows a seam (network, disk, clock) puts it behind
@@ -180,7 +182,7 @@ have.
    - a property test against a naive reference (`swift-property-based`).
    - planted bugs in `scripts/mutants/<Module>.py` for the new code, then `just mutate <Module>`:
      every mutant caught, or a note in the spec on why a survivor is equivalent. A new module
-     gets a spec of its own, copied from `Greetings.py`. Each mutant is a Bazel test that runs
+     gets a spec of its own, copied from `EitherModule.py`. Each mutant is a Bazel test that runs
      the spec's `TESTS`, simulator targets included, so a mutant in code under
      `#if canImport(UIKit)` is caught there. Commit `scripts/mutants/<Module>.pins.json`, the
      tests that caught each mutant: a later run reruns a mutant only when what its tests are
