@@ -16,6 +16,8 @@ earlier codebase: written fresh, never copied. It optimizes for a small, unsurpr
   CustomStringConvertible).
 - Apple-only conformances: SwiftUI `View` and Combine `Publisher`, in modules that build empty on
   Linux.
+- Conveniences beyond the earlier module (D8): `swapped`, `isLeft` / `isRight`, conversion to and
+  from `Result`, and `Sequence` helpers such as partitioning `[Either]` into lefts and rights.
 - Tests, mutation specs, WASI runs, DocC and the README for all of the above.
 - Template upkeep (`just template-update`) and CI for this package.
 
@@ -78,7 +80,9 @@ earlier codebase: written fresh, never copied. It optimizes for a small, unsurpr
 - D7. Compatibility (owner, EITH-16): source compatibility with the earlier module is not a goal.
   The API may diverge from it where Swift conventions suggest (typed throws in place of
   `rethrows`, say); its public API stays a reference for names and scope, never a contract.
+- D8. API beyond the earlier module (owner, EITH-17): wanted. `swapped`, `isLeft` / `isRight`,
+  `Result` conversions and `Sequence` helpers are in scope, named from the literature. N2 and N3
+  still hold: no three-way sums and no functional-programming toolkit.
 
 ## Open questions
-- Q5. API beyond the earlier module (`swapped`, `isLeft`/`isRight`, conversion to and from
-  `Result`, `Sequence` helpers like partitioning `[Either]`): wanted, or out of scope?
+- None.
