@@ -44,9 +44,9 @@ MUTANTS = [
     # The mutant before this one keeps leftValue's `return value` in its else branch, so
     # rightValue's is still the second.
     Mutant("rightvaluenil", E, "return value", "return nil", mode="stmt", nth=1),
-    Mutant("leftdescriptionempty", D, "value.description", '""', nth=0),
-    # As above: the left's `value.description` stays in the else branch.
-    Mutant("rightdescriptionempty", D, "value.description", '""', nth=1),
+    Mutant("leftdescriptionempty", D, "String(describing: value)", '""', nth=0),
+    # As above: the left's `String(describing: value)` stays in the else branch.
+    Mutant("rightdescriptionempty", D, "String(describing: value)", '""', nth=1),
     Mutant("eitherleftcalledtwice", F, "ifLeft(value)", twice("ifLeft(value)", "Value")),
     Mutant("eitherrightcalledtwice", F, "ifRight(value)", twice("ifRight(value)", "Value")),
     Mutant("bimapleftcalledtwice", M, "ifLeft(value)", twice("ifLeft(value)", "NewLeft")),

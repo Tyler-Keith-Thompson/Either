@@ -46,6 +46,23 @@ struct EitherConformanceTests {
         #expect(actual == expected)
     }
 
+    @Test("A side that isn't CustomStringConvertible describes as String(describing:) gives it")
+    func describesAnyValue() {
+        struct Point {
+            let column: Int
+            let row: Int
+        }
+        let point = Point(column: 1, row: 2)
+        let expectedLeft: String = String(describing: point)
+        let expectedRight: String = "7"
+
+        let actualLeft = Either<Point, Int>(point).description
+        let actualRight = Either<Point, Int>(7).description
+
+        #expect(actualLeft == expectedLeft)
+        #expect(actualRight == expectedRight)
+    }
+
     @Test("A thrown left error is caught with its side")
     func throwsLeft() {
         func load() throws(Either<NotFound, Corrupt>) { throw .left(NotFound()) }

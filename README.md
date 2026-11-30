@@ -5,10 +5,10 @@ Either gives Swift one generic enum, `Either<Left, Right>`, whose value is one o
 response shapes, two kinds of error, a view that shows one of two things. It reads and transforms
 either side (`leftValue`, `rightValue`, `isLeft`, `either(ifLeft:ifRight:)`, `bimap`, `mapLeft`,
 `mapRight`, `flatMapLeft`, `flatMapRight`, `swapped`), converts to and from `Result`, and splits a
-sequence of Eithers by side (`PartitionedEithers`). When both sides are Equatable, Hashable,
-Comparable (every left sorting first), Codable (decoding as a left first), an Error,
-Identifiable, Sendable or CustomStringConvertible, so is the Either, and on Apple platforms it is
-a SwiftUI `View` or a Combine `Publisher` when both sides are.
+sequence of Eithers by side (`PartitionedEithers`). Every Either describes itself as the value it
+holds. When both sides are Equatable, Hashable, Comparable (every left sorting first), Codable
+(decoding as a left first), an Error, Identifiable or Sendable, so is the Either, and on Apple
+platforms it is a SwiftUI `View` or a Combine `Publisher` when both sides are.
 
 [Documentation](https://tyler-keith-thompson.github.io/Either/documentation/)
 
