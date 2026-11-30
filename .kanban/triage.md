@@ -75,9 +75,10 @@ earlier codebase: written fresh, never copied. It optimizes for a small, unsurpr
 - D6. Mixed-side operators (owner, EITH-15: "Left wins"): Either keeps the operators that compare
   it with a bare side value (`either == someLeft`, `either < someRight`). When `Left == Right`
   the bare value is taken as a left. Rejected: dropping them over the ambiguity.
+- D7. Compatibility (owner, EITH-16): source compatibility with the earlier module is not a goal.
+  The API may diverge from it where Swift conventions suggest (typed throws in place of
+  `rethrows`, say); its public API stays a reference for names and scope, never a contract.
 
 ## Open questions
-- Q4. Is source compatibility with the earlier module a goal (same names, same overloads, so it
-  can be dropped in), or may the API diverge where Swift conventions suggest?
 - Q5. API beyond the earlier module (`swapped`, `isLeft`/`isRight`, conversion to and from
   `Result`, `Sequence` helpers like partitioning `[Either]`): wanted, or out of scope?
