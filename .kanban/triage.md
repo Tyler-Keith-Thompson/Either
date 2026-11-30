@@ -68,10 +68,12 @@ earlier codebase: written fresh, never copied. It optimizes for a small, unsurpr
   before every `right` and values on one side comparing as their side does, so the order is a
   strict total order. Rejected: comparing only within a side, as the earlier module did, and
   leaving Either not Comparable.
+- D5. Codable (owner, EITH-14: "left wins"): Either is Codable when both sides are, untagged. It
+  encodes the value present as itself, and decodes as `Left` first, then as `Right`, so data that
+  decodes as both sides comes back a `left`. Rejected: a keyed format (`{"left": …}`), which the
+  answer's precedence rule makes unnecessary.
 
 ## Open questions
-- Q2. Codable wire format: untagged (decode as `Left`, else `Right`; ambiguous when both decode)
-  or keyed (`{"left": …}` / `{"right": …}`)? Does it need to read data the earlier module wrote?
 - Q3. The mixed-side operators (`either == someLeft`, `either < someRight`): keep them? They become
   ambiguous when `Left == Right`.
 - Q4. Is source compatibility with the earlier module a goal (same names, same overloads, so it
