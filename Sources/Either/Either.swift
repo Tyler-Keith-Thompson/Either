@@ -3,3 +3,4 @@
 // Umbrella: `import Either` imports every module.
 
 @_exported import EitherModule
+@_exported import EitherUI

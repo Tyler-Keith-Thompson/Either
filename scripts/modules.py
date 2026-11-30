@@ -70,7 +70,7 @@ NON_WASI_PACKAGES = []
 # Test targets with nothing to run off Apple platforms (all their tests under `#if os(macOS)`), by
 # name. Bazel runs them on macOS alone: elsewhere they are incompatible, so `bazel test //...` skips
 # them, where a test binary that ran no tests would fail. SwiftPM still builds them, empty, on Linux.
-APPLE_ONLY_TESTS = []
+APPLE_ONLY_TESTS = ["EitherUITests"]
 
 # Test targets that also run in the iOS simulator, by name: tests of a module every platform builds
 # that holds code for UIKit alone (`#if canImport(UIKit)`). Each stays in Package.swift and keeps
@@ -137,6 +137,8 @@ MOCKING = "mockable/Mockable"
 MODULES = [
     # Core
     ("EitherModule", "Core", "Either: a value that is one of two types, left or right.", []),
+    # Apple platforms
+    ("EitherUI", "Apple platforms", "Either is a SwiftUI View when both sides are, showing the side present.", ["EitherModule"]),
 ]
 
 # Modules only iOS builds: SwiftUI views and what they draw with. Bazel builds them for the
@@ -241,6 +243,7 @@ EXECUTABLES = [
 TEST_TARGETS = [
     ("EitherModuleTests", ["EitherModule", TEST_SUPPORT, "swift-property-based/PropertyBased"]),
     (f"{PROJECT}Tests", [PROJECT]),
+    ("EitherUITests", ["EitherUI", "EitherModule", "viewinspector/ViewInspector", "swift-snapshot-testing/SnapshotTesting", "xctest-dynamic-overlay/IssueReportingTestSupport"]),
 ]
 
 # Executables a test target runs as child processes, by test target name, each by name from

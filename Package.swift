@@ -27,24 +27,31 @@ let applePlatforms: [Platform] = [.macOS, .macCatalyst, .iOS, .tvOS, .watchOS, .
 let products: [Product] = [
     .library(name: "Either", targets: ["Either"]),
     .library(name: "EitherModule", targets: ["EitherModule"]),
+    .library(name: "EitherUI", targets: ["EitherUI"]),
 ]
 
 let dependencies: [Package.Dependency] = [
     .package(url: "https://github.com/x-sheep/swift-property-based", from: "2.0.1"),
+    .package(url: "https://github.com/nalexn/ViewInspector", .upToNextMinor(from: "0.10.5")),
+    .package(url: "https://github.com/pointfreeco/swift-snapshot-testing", from: "1.19.7"),
+    .package(url: "https://github.com/pointfreeco/xctest-dynamic-overlay", from: "1.9.0"),
 ]
 
 let targets: [Target] = [
     // Core
     .target(name: "EitherModule", exclude: bazelFiles),
+    // Apple platforms
+    .target(name: "EitherUI", dependencies: ["EitherModule"], exclude: bazelFiles),
 
     // Umbrella: `import Either` imports every module.
-    .target(name: "Either", dependencies: ["EitherModule"], exclude: bazelFiles),
+    .target(name: "Either", dependencies: ["EitherModule", "EitherUI"], exclude: bazelFiles),
 
     // Shared fixtures (data only) for every test target.
     .target(name: "EitherTestSupport", path: "Tests/EitherTestSupport", exclude: bazelFiles),
 
     .testTarget(name: "EitherModuleTests", dependencies: ["EitherModule", "EitherTestSupport", .product(name: "PropertyBased", package: "swift-property-based")], exclude: testExcludes(bazelFiles, wasi: [])),
     .testTarget(name: "EitherTests", dependencies: ["Either"], exclude: testExcludes(bazelFiles, wasi: [])),
+    .testTarget(name: "EitherUITests", dependencies: ["EitherUI", "EitherModule", .product(name: "ViewInspector", package: "viewinspector", condition: .when(platforms: applePlatforms)), .product(name: "SnapshotTesting", package: "swift-snapshot-testing", condition: .when(platforms: applePlatforms)), .product(name: "IssueReportingTestSupport", package: "xctest-dynamic-overlay", condition: .when(platforms: applePlatforms))], exclude: testExcludes(["BUILD.bazel", "__Snapshots__"], wasi: [])),
 ]
 
 let package = Package(

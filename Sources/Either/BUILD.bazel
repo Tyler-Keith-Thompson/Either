@@ -10,6 +10,7 @@ swift_library(
     module_name = "Either",
     deps = [
         "//Sources/EitherModule",
+        "//Sources/EitherUI",
     ],
     visibility = ["//visibility:public"],
 )
@@ -21,6 +22,7 @@ docc_archive(
     catalog = glob(["*.docc/**"], allow_empty = True),
     deps = [
         "//Sources/EitherModule:EitherModuleDocumentation",
+        "//Sources/EitherUI:EitherUIDocumentation",
     ],
     tags = ["manual"],
     visibility = ["//visibility:public"],
