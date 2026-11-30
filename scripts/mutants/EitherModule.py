@@ -28,6 +28,7 @@ D = "Either+CustomStringConvertible.swift"
 F = "Either+Fold.swift"
 M = "Either+Map.swift"
 FM = "Either+FlatMap.swift"
+C = "Either+Codable.swift"
 
 
 def twice(call, result):
@@ -54,4 +55,6 @@ MUTANTS = [
     Mutant("flatmapleftcalledtwice", FM, "transform(value)", twice("transform(value)", "Either<NewLeft, Right>"), nth=0),
     # As above: flatMapRight's `transform(value)` is the fourth.
     Mutant("flatmaprightcalledtwice", FM, "transform(value)", twice("transform(value)", "Either<Left, NewRight>"), nth=3),
+    Mutant("leftneverdecodes", C, "self = .left(try Left(from: decoder))", "throw CancellationError()", mode="stmt"),
+    Mutant("rightneverdecodes", C, "self = .right(try Right(from: decoder))", "throw CancellationError()", mode="stmt"),
 ]

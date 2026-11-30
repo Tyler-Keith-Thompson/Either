@@ -3,6 +3,7 @@
 
 import EitherModule
 import EitherTestSupport
+import Foundation
 import PropertyBased
 import Testing
 
@@ -236,6 +237,18 @@ struct EitherPropertyTests {
             #expect(!(lower < middle && middle < lower))
             #expect(!(lower < middle && middle < upper) || lower < upper)
             #expect(lower < middle || middle < lower || lower == middle)
+        }
+    }
+
+    @Test("Encoding to JSON and decoding back gives the same Either", .tags(.randomized, .conformance))
+    func codableRoundTrip() async {
+        let text = Gen.letter.array(of: 0 ... 12).map { String($0) }
+        await propertyCheck(count: 300, input: Gen.int(), text, Gen.bool()) { number, word, isLeft in
+            let expected: Either<Int, String> = isLeft ? .left(number) : .right(word)
+
+            let actual = try JSONDecoder().decode(Either<Int, String>.self, from: JSONEncoder().encode(expected))
+
+            #expect(actual == expected)
         }
     }
 }
