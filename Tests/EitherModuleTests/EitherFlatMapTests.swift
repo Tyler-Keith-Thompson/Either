@@ -86,6 +86,36 @@ struct EitherFlatMapTests {
         #expect(calls == 0)
     }
 
+    @Test("flatMapLeft calls its closure once on a left")
+    func flatMapLeftCallsOnce() {
+        let either = Either<Int, String>(3)
+        var calls: Int = 0
+        func transform(_ value: Int) -> Either<Int, String> {
+            calls += 1
+            return .left(value)
+        }
+        let expected: Int = 1
+
+        _ = either.flatMapLeft(transform)
+
+        #expect(calls == expected)
+    }
+
+    @Test("flatMapRight calls its closure once on a right")
+    func flatMapRightCallsOnce() {
+        let either = Either<Int, String>("three")
+        var calls: Int = 0
+        func transform(_ value: String) -> Either<Int, String> {
+            calls += 1
+            return .right(value)
+        }
+        let expected: Int = 1
+
+        _ = either.flatMapRight(transform)
+
+        #expect(calls == expected)
+    }
+
     @Test("An error flatMapLeft's transform throws reaches the caller")
     func flatMapLeftRethrows() {
         let either = Either<Int, String>(3)

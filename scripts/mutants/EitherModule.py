@@ -5,16 +5,34 @@
 # Every mutant must be caught; one that survives needs a test, or a note here saying why it is
 # equivalent to the original.
 #
-# Known equivalent mutants (they survive by design): none. The initializers have no mutant: the
-# other case takes the other type, so swapping it doesn't compile. Nor do either(ifLeft:ifRight:),
-# bimap, mapLeft, mapRight, flatMapLeft or flatMapRight: each is generic in the types it returns,
-# so a body that compiles can only build the side it was given from that side's closure. Equatable and Hashable are synthesized, so
-# they have no source to mutate, and Identifiable's id reads the one id each side has.
+# Known equivalent mutants (they survive by design): none.
+#
+# Bugs that can't be planted, because no mutant of them compiles:
+# - Swapped sides (a left built as a right, a map calling the other side's closure). Every
+#   function is generic in both sides, so the only value of type `Left` in reach is the left one,
+#   and the only closure that takes it is the left one. The tests pin each side anyway (the
+#   `Either<Int, Int>` cases), so a rewrite that made the swap possible would be caught.
+# - An Equatable that ignores the side, or a Hash that drops it. Both conformances are
+#   synthesized, so there is no source to mutate; "A left and a right holding equal values are
+#   not equal" and "... are two members of a set" pin what a hand-written one would have to keep.
+# - A wrong id. Identifiable's id reads the one id each side has.
+#
+# What can go wrong in a generic body is an effect: a closure called more often than once. Each
+# transform gets that mutant, and a test counting calls catches it.
 
 TESTS = ["EitherModuleTests"]
 
 E = "Either.swift"
 D = "Either+CustomStringConvertible.swift"
+F = "Either+Fold.swift"
+M = "Either+Map.swift"
+FM = "Either+FlatMap.swift"
+
+
+def twice(call, result):
+    """A call made twice, the first result dropped: `call` again, in a closure returning `result`."""
+    return f"{{ () throws(Failure) -> {result} in _ = try {call}; return try {call} }}()"
+
 
 MUTANTS = [
     Mutant("leftvaluenil", E, "return value", "return nil", mode="stmt", nth=0),
@@ -22,7 +40,17 @@ MUTANTS = [
     # rightValue's is still the second.
     Mutant("rightvaluenil", E, "return value", "return nil", mode="stmt", nth=1),
     Mutant("leftdescriptionempty", D, "value.description", '""', nth=0),
-    # The mutant before this one keeps the left's `value.description` in its else branch, so the
-    # right's is still the second.
+    # As above: the left's `value.description` stays in the else branch.
     Mutant("rightdescriptionempty", D, "value.description", '""', nth=1),
+    Mutant("eitherleftcalledtwice", F, "ifLeft(value)", twice("ifLeft(value)", "Value")),
+    Mutant("eitherrightcalledtwice", F, "ifRight(value)", twice("ifRight(value)", "Value")),
+    Mutant("bimapleftcalledtwice", M, "ifLeft(value)", twice("ifLeft(value)", "NewLeft")),
+    Mutant("bimaprightcalledtwice", M, "ifRight(value)", twice("ifRight(value)", "NewRight")),
+    Mutant("mapleftcalledtwice", M, "transform(value)", twice("transform(value)", "NewLeft"), nth=0),
+    # The mutant before this one leaves three `transform(value)` in mapLeft (two in the closure,
+    # one in the else branch), so mapRight's is the fourth.
+    Mutant("maprightcalledtwice", M, "transform(value)", twice("transform(value)", "NewRight"), nth=3),
+    Mutant("flatmapleftcalledtwice", FM, "transform(value)", twice("transform(value)", "Either<NewLeft, Right>"), nth=0),
+    # As above: flatMapRight's `transform(value)` is the fourth.
+    Mutant("flatmaprightcalledtwice", FM, "transform(value)", twice("transform(value)", "Either<Left, NewRight>"), nth=3),
 ]

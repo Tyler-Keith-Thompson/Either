@@ -139,6 +139,55 @@ struct EitherMapTests {
         #expect(calls == expected)
     }
 
+    @Test("bimap calls a right's closure once")
+    func bimapCallsRightOnce() {
+        let either = Either<Int, String>("three")
+        var calls: [String] = []
+        func ifLeft(_ value: Int) -> Int {
+            calls.append("left")
+            return value
+        }
+        func ifRight(_ value: String) -> String {
+            calls.append("right")
+            return value
+        }
+        let expected: [String] = ["right"]
+
+        _ = either.bimap(ifLeft: ifLeft, ifRight: ifRight)
+
+        #expect(calls == expected)
+    }
+
+    @Test("mapLeft calls its closure once on a left")
+    func mapLeftCallsOnce() {
+        let either = Either<Int, String>(3)
+        var calls: Int = 0
+        func transform(_ value: Int) -> Int {
+            calls += 1
+            return value
+        }
+        let expected: Int = 1
+
+        _ = either.mapLeft(transform)
+
+        #expect(calls == expected)
+    }
+
+    @Test("mapRight calls its closure once on a right")
+    func mapRightCallsOnce() {
+        let either = Either<Int, String>("three")
+        var calls: Int = 0
+        func transform(_ value: String) -> String {
+            calls += 1
+            return value
+        }
+        let expected: Int = 1
+
+        _ = either.mapRight(transform)
+
+        #expect(calls == expected)
+    }
+
     @Test("An error the transform throws reaches the caller of each map")
     func errorsPropagate() {
         let left = Either<Int, String>(3)
