@@ -11,6 +11,7 @@ swift_library(
     deps = [
         "//Sources/EitherModule",
         "//Sources/EitherUI",
+        "//Sources/EitherCombine",
     ],
     visibility = ["//visibility:public"],
 )
@@ -23,6 +24,7 @@ docc_archive(
     deps = [
         "//Sources/EitherModule:EitherModuleDocumentation",
         "//Sources/EitherUI:EitherUIDocumentation",
+        "//Sources/EitherCombine:EitherCombineDocumentation",
     ],
     tags = ["manual"],
     visibility = ["//visibility:public"],

@@ -28,6 +28,7 @@ let products: [Product] = [
     .library(name: "Either", targets: ["Either"]),
     .library(name: "EitherModule", targets: ["EitherModule"]),
     .library(name: "EitherUI", targets: ["EitherUI"]),
+    .library(name: "EitherCombine", targets: ["EitherCombine"]),
 ]
 
 let dependencies: [Package.Dependency] = [
@@ -42,15 +43,17 @@ let targets: [Target] = [
     .target(name: "EitherModule", exclude: bazelFiles),
     // Apple platforms
     .target(name: "EitherUI", dependencies: ["EitherModule"], exclude: bazelFiles),
+    .target(name: "EitherCombine", dependencies: ["EitherModule"], exclude: bazelFiles),
 
     // Umbrella: `import Either` imports every module.
-    .target(name: "Either", dependencies: ["EitherModule", "EitherUI"], exclude: bazelFiles),
+    .target(name: "Either", dependencies: ["EitherModule", "EitherUI", "EitherCombine"], exclude: bazelFiles),
 
     // Shared fixtures (data only) for every test target.
     .target(name: "EitherTestSupport", path: "Tests/EitherTestSupport", exclude: bazelFiles),
 
     .testTarget(name: "EitherModuleTests", dependencies: ["EitherModule", "EitherTestSupport", .product(name: "PropertyBased", package: "swift-property-based")], exclude: testExcludes(bazelFiles, wasi: [])),
     .testTarget(name: "EitherTests", dependencies: ["Either"], exclude: testExcludes(bazelFiles, wasi: [])),
+    .testTarget(name: "EitherCombineTests", dependencies: ["EitherCombine", "EitherModule"], exclude: testExcludes(bazelFiles, wasi: [])),
     .testTarget(name: "EitherUITests", dependencies: ["EitherUI", "EitherModule", .product(name: "ViewInspector", package: "viewinspector", condition: .when(platforms: applePlatforms)), .product(name: "SnapshotTesting", package: "swift-snapshot-testing", condition: .when(platforms: applePlatforms)), .product(name: "IssueReportingTestSupport", package: "xctest-dynamic-overlay", condition: .when(platforms: applePlatforms))], exclude: testExcludes(["BUILD.bazel", "__Snapshots__"], wasi: [])),
 ]
 

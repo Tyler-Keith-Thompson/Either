@@ -49,6 +49,7 @@ print(count.rightValue as Any)  // nil
 |---|---|
 | `EitherModule` | `Either`: a value that is one of two types, `left` or `right` |
 | `EitherUI` | `Either` as a SwiftUI `View` when both sides are views, on Apple platforms |
+| `EitherCombine` | `Either` as a Combine `Publisher` when both sides are publishers of the same output and failure, on Apple platforms |
 
 ## Development
 

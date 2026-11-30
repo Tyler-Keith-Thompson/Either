@@ -4,3 +4,4 @@
 
 @_exported import EitherModule
 @_exported import EitherUI
+@_exported import EitherCombine

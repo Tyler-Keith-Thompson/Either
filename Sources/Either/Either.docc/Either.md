@@ -23,3 +23,4 @@ print(count.rightValue as Any)  // nil
 
 - ``/EitherModule``
 - ``/EitherUI``
+- ``/EitherCombine``
