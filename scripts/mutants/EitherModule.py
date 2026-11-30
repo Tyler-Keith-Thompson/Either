@@ -29,6 +29,7 @@ F = "Either+Fold.swift"
 M = "Either+Map.swift"
 FM = "Either+FlatMap.swift"
 C = "Either+Codable.swift"
+S = "Either+SideOperators.swift"
 
 
 def twice(call, result):
@@ -57,4 +58,14 @@ MUTANTS = [
     Mutant("flatmaprightcalledtwice", FM, "transform(value)", twice("transform(value)", "Either<Left, NewRight>"), nth=3),
     Mutant("leftneverdecodes", C, "self = .left(try Left(from: decoder))", "throw CancellationError()", mode="stmt"),
     Mutant("rightneverdecodes", C, "self = .right(try Right(from: decoder))", "throw CancellationError()", mode="stmt"),
+    Mutant("lefteqnegated", S, "lhs.leftValue == rhs", "lhs.leftValue != rhs"),
+    Mutant("lefteqrevnegated", S, "rhs.leftValue == lhs", "rhs.leftValue != lhs"),
+    Mutant("lefteqignoresside", S, "lhs.leftValue != rhs", "lhs.rightValue == nil", nth=1),
+    Mutant("righteqnegated", S, "lhs.rightValue == rhs", "lhs.rightValue != rhs"),
+    Mutant("righteqrevnegated", S, "rhs.rightValue == lhs", "rhs.rightValue != lhs"),
+    Mutant("rightneignoresside", S, "lhs.rightValue != rhs", "lhs.leftValue == nil", nth=1),
+    Mutant("leftltinclusive", S, "lhs < Self.left(rhs)", "lhs <= Self.left(rhs)"),
+    Mutant("leftgtinclusive", S, "lhs > Self.left(rhs)", "lhs >= Self.left(rhs)"),
+    Mutant("rightltinclusive", S, "lhs < Either<Left, Right>.right(rhs)", "lhs <= Either<Left, Right>.right(rhs)"),
+    Mutant("rightgtinclusive", S, "lhs > Either<Left, Right>.right(rhs)", "lhs >= Either<Left, Right>.right(rhs)"),
 ]
